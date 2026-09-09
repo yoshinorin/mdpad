@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mdpad</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-text">
+      <h1>mdpad</h1>
+      <p class="tagline">A local, client-side Markdown editor with live preview. Nothing is sent anywhere.</p>
+    </div>
+    <div class="app-header-controls">
+      <label class="view-mode-control">
+        View
+        <select id="view-mode-select">
+          <option value="split" selected>Both</option>
+          <option value="input">Text only</option>
+          <option value="preview">Preview only</option>
+        </select>
+      </label>
+      <button
+        type="button"
+        id="about-button"
+        class="icon-button"
+        aria-haspopup="dialog"
+        aria-controls="about-dialog"
+      >
+        ℹ About
+      </button>
+      <button
+        type="button"
+        id="settings-button"
+        class="icon-button"
+        aria-haspopup="dialog"
+        aria-controls="settings-dialog"
+      >
+        ⚙ Settings
+      </button>
+    </div>
+  </header>
+
+  <main class="pane-container" id="pane-container">
+    <section class="pane pane-input" aria-label="Markdown input">
+      <h2 class="pane-title">Input</h2>
+      <textarea
+        id="editor"
+        class="editor"
+        spellcheck="false"
+        placeholder="Type Markdown here..."
+      ></textarea>
+    </section>
+
+    <section class="pane pane-preview" aria-label="Rendered preview">
+      <h2 class="pane-title">Preview</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog">
+      <h2>Settings</h2>
+
+      <label class="setting-row">
+        <span>Preview follows Input's scroll position</span>
+        <input type="checkbox" id="setting-scroll-sync" />
+      </label>
+      <p class="setting-hint">
+        When on, scrolling the Input pane scrolls the Preview pane to match.
+        Off by default.
+      </p>
+
+      <label class="setting-row">
+        <span>Theme</span>
+        <select id="setting-theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+
+      <p class="setting-hint">
+        These settings are saved in this browser's local storage. Markdown
+        content is never saved.
+      </p>
+
+      <div class="settings-actions">
+        <button type="button" id="settings-reset-button" class="settings-reset-button">
+          Reset settings
+        </button>
+        <button type="submit" class="settings-close-button">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="about-dialog" class="settings-dialog">
+    <form method="dialog">
+      <h2>About mdpad</h2>
+
+      <p class="dialog-text">
+        mdpad is a Markdown editor with a live preview that runs entirely in
+        your browser.
+      </p>
+
+      <ul class="about-list">
+        <li>
+          Nothing you type is ever sent anywhere. mdpad makes no network
+          requests at runtime, and what you type is not saved anywhere —
+          it is gone as soon as you reload the page.
+        </li>
+        <li>
+          Markdown is rendered with
+          <a href="https://github.com/markdown-it/markdown-it" target="_blank" rel="noopener noreferrer">markdown-it</a>,
+          the only library this page uses. It is bundled locally with the
+          page rather than loaded from a CDN.
+        </li>
+        <li>
+          Rendering follows the
+          <a href="https://commonmark.org/" target="_blank" rel="noopener noreferrer">CommonMark</a>
+          specification, using markdown-it's default configuration.
+        </li>
+      </ul>
+
+      <div class="settings-actions settings-actions--end">
+        <button type="submit" class="settings-close-button">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/markdown-it/markdown-it.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
