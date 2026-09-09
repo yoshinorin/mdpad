@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- mdpad promises that nothing you type leaves the page. Markdown image
+       syntax would otherwise defeat that: ![](https://example.com/x.png)
+       renders to an <img> that fetches from a third party as soon as it is
+       typed. This policy blocks every outbound subresource request, so that
+       promise is enforced by the browser rather than by convention. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'"
+  />
   <title>mdpad</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
