@@ -68,6 +68,15 @@ body {
 .app-header h1 {
   margin: 0;
   font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The same file the browser uses as the favicon, so the two never drift. */
+.app-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 .app-header .tagline {
