@@ -2,14 +2,13 @@
   <!-- The accent colour from css/style.css, which reads well against both a
        light and a dark browser tab bar, so the icon needs no theme variants. -->
   <rect width="32" height="32" rx="7" fill="#2563eb"/>
-  <g fill="none" stroke="#ffffff" stroke-width="2.5"
+  <g fill="none" stroke="#ffffff" stroke-width="3"
      stroke-linecap="round" stroke-linejoin="round">
-    <!-- "MP" over a downward arrow, drawn on a 32x32 grid: squared-off
-         letterforms and a short arrow so the lockup survives being scaled
-         down to 16px. -->
-    <path d="M4.5 23V9l4 7 4-7v14"/>
-    <path d="M15 23V9h3.5a3.5 3.5 0 0 1 0 7H15"/>
-    <path d="M26 9v9"/>
-    <path d="M23.5 19 26 22.5 28.5 19"/>
+    <!-- "M" and a downward arrow, drawn on a 32x32 grid. Two glyphs rather
+         than three leaves room for a thicker stroke, so the mark still reads
+         when scaled down to 16px. -->
+    <path d="M4.5 24V8l4.75 8 4.75-8v16"/>
+    <path d="M24 8v14"/>
+    <path d="M20.5 20.5 24 24 27.5 20.5"/>
   </g>
 </svg>
