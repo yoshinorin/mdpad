@@ -45,6 +45,7 @@ if (existsSync(distDir)) {
 mkdirSync(distDir, { recursive: true });
 
 copy("index.html", "index.html");
+copy("favicon.svg", "favicon.svg");
 copy("css/style.css", "css/style.css");
 copy("js/app.js", "js/app.js");
 copy("LICENSE", "LICENSE");
