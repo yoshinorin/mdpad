@@ -112,6 +112,8 @@ body {
   padding: 0.25rem 0.4rem;
 }
 
+/* Used by both <button> and the <a> that opens the licence in a new tab,
+   so it has to neutralise an anchor's underline and baseline alignment. */
 .icon-button {
   font: inherit;
   font-size: 0.85rem;
@@ -121,6 +123,9 @@ body {
   border-radius: 4px;
   padding: 0.3rem 0.6rem;
   cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .icon-button:hover {

@@ -11,7 +11,9 @@ import {
   copyFileSync,
   mkdirSync,
   existsSync,
+  readFileSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -53,6 +55,54 @@ copy(
   "node_modules/markdown-it/dist/browser/markdown-it.umd.min.js",
   "vendor/markdown-it/markdown-it.min.js"
 );
-copy("node_modules/markdown-it/LICENSE", "vendor/markdown-it/LICENSE");
+
+// The markdown-it browser bundle is not just markdown-it: its dependencies
+// are inlined into the file we ship, and minification strips their header
+// comments. MIT and BSD-2-Clause both require the copyright and permission
+// notices to travel with every copy, so collect them into one file that is
+// published alongside the bundle. (argparse is not listed: markdown-it uses
+// it only in its CLI, which is not part of the browser bundle.)
+const BUNDLED_LICENSES = [
+  ["markdown-it", "markdown-it/LICENSE"],
+  ["entities", "entities/LICENSE"],
+  ["linkify-it", "linkify-it/LICENSE"],
+  ["mdurl", "mdurl/LICENSE"],
+  ["punycode.js", "punycode.js/LICENSE-MIT.txt"],
+  ["uc.micro", "uc.micro/LICENSE.txt"],
+];
+
+function writeBundledLicenses(relDest) {
+  const sections = BUNDLED_LICENSES.map(([name, relLicense]) => {
+    const src = path.join(rootDir, "node_modules", relLicense);
+    if (!existsSync(src)) {
+      console.error(`License file not found for ${name}: ${relLicense}`);
+      process.exit(1);
+    }
+    const text = readFileSync(src, "utf8").trimEnd();
+    const rule = "=".repeat(70);
+    return `${rule}
+${name}
+${rule}
+
+${text}
+`;
+  });
+
+  const header = [
+    "LICENSES",
+    "",
+    "mdpad bundles markdown-it and its runtime dependencies into",
+    "vendor/markdown-it/markdown-it.min.js. Their licenses follow.",
+    "",
+    "",
+  ].join("\n");
+
+  const dest = path.join(distDir, relDest);
+  mkdirSync(path.dirname(dest), { recursive: true });
+  writeFileSync(dest, header + sections.join("\n"));
+  console.log(`Wrote dist/${relDest} (${BUNDLED_LICENSES.length} licenses)`);
+}
+
+writeBundledLicenses("vendor/LICENSES.txt");
 
 console.log("\nBuild complete: dist/");
