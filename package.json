@@ -11,6 +11,6 @@
     "build": "node scripts/build.mjs"
   },
   "devDependencies": {
-    "markdown-it": "15.0.1"
+    "markdown-it": "15.0.3"
   }
 }
